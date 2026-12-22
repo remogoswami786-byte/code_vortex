@@ -76,16 +76,8 @@ WSGI_APPLICATION = 'code_vortex.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'vortex_db',
-        'USER': 'postgres',
-        'PASSWORD': '2204',
-        'HOST': '127.0.0.1',
-        'PORT': '5432',
-        'OPTIONS': {
-            'sslmode': 'disable',
-            'gssencmode': 'disable',
-        },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
