@@ -1,530 +1,128 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Vortex — Built by SRGI Students, for Builders</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-     <link href="{% static 'hello/style.css' %}" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex - Student Login</title>
+  <link rel="stylesheet" href="{% static 'login/styles.css' %}" />
 </head>
 <body>
 
-    <!-- 1. Minimalist Top Navigation -->
-    <header class="sticky top-0 z-40 backdrop-blur-md hairline-bottom" style="background-color: color-mix(in srgb, var(--bg) 86%, transparent);">
-        <div class="max-w-4xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="#top" class="font-semibold tracking-tight text-base flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-                Code Vortex
-            </a>
-
-            <nav class="flex items-center gap-5 sm:gap-7 text-sm" style="color: var(--muted);">
-                <a href="#tracks" class="hover:opacity-100 transition-opacity hover:text-[var(--ink)]">Tracks</a>
-                <a href="#register" class="hover:opacity-100 transition-opacity hover:text-[var(--ink)]">Register</a>
-                <a href="#faq" class="hover:opacity-100 transition-opacity hover:text-[var(--ink)]">FAQ</a>
-                <button id="theme-toggle" type="button" aria-label="Toggle theme"
-                    class="w-8 h-8 rounded-full flex items-center justify-center border transition-colors"
-                    style="border-color: var(--rule); color: var(--ink);">
-                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path stroke-linecap="round" d="M12 3v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"></path>
-                    </svg>
-                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path>
-                    </svg>
-                </button>
-            </nav>
-        </div>
-    </header>
-
-    <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8">
-
-        <!-- 2. Hero -->
-        <section class="pt-20 pb-20 sm:pt-28 sm:pb-24 hairline-bottom">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs mb-6"
-                 style="background-color: var(--accent-soft); color: var(--accent);">
-                COMING SOON &bull; FREE FOR SRGI, SRIT &amp; SRCC
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.08] max-w-3xl mb-5">
-                Built by SRGI Students, for Builders.
-            </h1>
-
-            <p class="text-base sm:text-lg max-w-xl leading-relaxed mb-8" style="color: var(--muted);">
-                A focused student tech gathering for coding, product design, and live talks.
-            </p>
-
-            <a href="#register" class="accent-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium">
-                Register Free
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-        </section>
-
-        <!-- 3. Concise Tracks (Filter Pills + Hairline Rows) -->
-        <section id="tracks" class="py-16 sm:py-20 hairline-bottom">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                <div>
-                    <p class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--accent);">Tracks</p>
-                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">What we are building</h2>
-                </div>
-
-                <div id="track-filters" class="flex flex-wrap gap-1.5">
-                    <button type="button" data-filter="All" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors">All</button>
-                    <button type="button" data-filter="Hackathon" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors">Hackathon</button>
-                    <button type="button" data-filter="Coding" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors">Coding</button>
-                    <button type="button" data-filter="Design" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors">Design</button>
-                    <button type="button" data-filter="Talks" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors">Talks</button>
-                </div>
-            </div>
-
-            <div id="tracks-list" class="border-t" style="border-color: var(--rule);"></div>
-        </section>
-
-        <!-- 4. Clean Free Registration -->
-        <section id="register" class="py-16 sm:py-20 hairline-bottom">
-            <div class="max-w-xl">
-                <p class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--accent);">Registration</p>
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] mb-2">Claim a free entry pass</h2>
-                <p class="text-sm mb-8" style="color: var(--muted);">
-                    Open strictly to SRGI, SRIT, and SRCC students. Instant QR pass on submit.
-                </p>
-
-                <form id="reg-form" class="space-y-4">
-                    <div>
-                        <label for="reg-name" class="block font-mono text-xs mb-1.5" style="color: var(--muted);">Full Name</label>
-                        <input id="reg-name" type="text" required placeholder="Aarav Sharma" class="field-input w-full px-4 py-3 rounded-xl text-sm">
-                    </div>
-
-                    <div>
-                        <label for="reg-email" class="block font-mono text-xs mb-1.5" style="color: var(--muted);">College Email</label>
-                        <input id="reg-email" type="email" required placeholder="aarav@srgi.edu" class="field-input w-full px-4 py-3 rounded-xl text-sm">
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="reg-college" class="block font-mono text-xs mb-1.5" style="color: var(--muted);">College</label>
-                            <select id="reg-college" required class="field-input w-full px-4 py-3 rounded-xl text-sm">
-                                <option value="" disabled selected>Select college</option>
-                                <option value="SRGI">SRGI</option>
-                                <option value="SRIT">SRIT</option>
-                                <option value="SRCC">SRCC</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="reg-track" class="block font-mono text-xs mb-1.5" style="color: var(--muted);">Track</label>
-                            <select id="reg-track" required class="field-input w-full px-4 py-3 rounded-xl text-sm">
-                                <option value="" disabled selected>Select track</option>
-                                <option value="Hackathon">Hackathon</option>
-                                <option value="Competitive Coding">Competitive Coding</option>
-                                <option value="UI/UX Sprint">UI/UX Sprint</option>
-                                <option value="Tech Talk">Tech Talk</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="pt-2">
-                        <button type="submit" class="accent-btn px-6 py-3 rounded-full text-sm font-medium">
-                            Generate QR Pass
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <!-- 5. Compact FAQ Accordion -->
-        <section id="faq" class="py-16 sm:py-20">
-            <div class="max-w-2xl">
-                <p class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--accent);">FAQ</p>
-                <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] mb-6">Quick answers</h2>
-
-                <div class="border-t" style="border-color: var(--rule);">
-                    <div class="faq-item hairline-bottom">
-                        <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left text-sm sm:text-base font-medium">
-                            <span>Who can register?</span>
-                            <span class="faq-plus font-mono text-lg leading-none" style="color: var(--accent);">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-inner pb-4 text-sm leading-relaxed" style="color: var(--muted);">
-                                Only enrolled students of SRGI, SRIT, and SRCC with a valid college ID.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item hairline-bottom">
-                        <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left text-sm sm:text-base font-medium">
-                            <span>Is there any registration fee?</span>
-                            <span class="faq-plus font-mono text-lg leading-none" style="color: var(--accent);">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-inner pb-4 text-sm leading-relaxed" style="color: var(--muted);">
-                                No. Registration and entry are completely free.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item hairline-bottom">
-                        <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left text-sm sm:text-base font-medium">
-                            <span>When are dates announced?</span>
-                            <span class="faq-plus font-mono text-lg leading-none" style="color: var(--accent);">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-inner pb-4 text-sm leading-relaxed" style="color: var(--muted);">
-                                Dates are coming soon. Registered students will be notified first.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Minimal Single-Line Footer -->
-    <footer class="hairline-bottom border-t" style="border-color: var(--rule);">
-        <div class="max-w-4xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono" style="color: var(--muted);">
-            <span>Code Vortex &bull; SRGI &bull; SRIT &bull; SRCC</span>
-            <span>Free Entry &bull; Coming Soon</span>
-        </div>
-    </footer>
-
-    <!-- Rules Modal -->
-    <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-        <div class="surface-card rounded-2xl max-w-md w-full p-6 relative">
-            <button id="close-rules" type="button" aria-label="Close rules" class="absolute top-4 right-4 font-mono text-sm px-2 py-1" style="color: var(--muted);">ESC</button>
-            <p id="rules-category" class="font-mono text-xs uppercase mb-1" style="color: var(--accent);"></p>
-            <h3 id="rules-title" class="text-xl font-semibold mb-3"></h3>
-            <ul id="rules-list" class="space-y-2 text-sm list-disc list-inside mb-6" style="color: var(--muted);"></ul>
-            <a href="#register" id="rules-register-btn" class="accent-btn inline-block px-5 py-2.5 rounded-full text-xs font-medium">
-                Register for this track
-            </a>
-        </div>
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-icon">V</div>
+      <span>Vortex</span>
     </div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Events</a>
+      <a href="#">Contests</a>
+      <a href="#">Volunteer</a>
+      <a href="#" class="btn-signup-nav">Sign Up</a>
+    </nav>
+  </header>
 
-    <!-- Printable / Downloadable QR Entry Pass Modal -->
-    <div id="pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="surface-card rounded-2xl max-w-sm w-full p-6 relative">
-            <button id="close-pass" type="button" aria-label="Close pass" class="absolute top-4 right-4 font-mono text-xs" style="color: var(--muted);">CLOSE</button>
+  <main class="main-container">
+    <section class="brand-panel">
+      <h2>Welcome to</h2>
+      <h1>Code Vortex</h1>
+      <p>Build and run by students of SRGI</p>
+      <div class="brand-divider"></div>
+    </section>
 
-            <div id="pass-card" class="rounded-xl p-5 border text-center" style="background-color: var(--bg); border-color: var(--rule);">
-                <div class="flex items-center justify-between text-xs font-mono pb-3 mb-4 border-b" style="border-color: var(--rule);">
-                    <span class="font-semibold">CODE VORTEX</span>
-                    <span style="color: var(--accent);">FREE PASS</span>
-                </div>
+    <section class="form-panel">
+      <div class="form-header">
+        <h2>Student Login</h2>
+        <p>Access your Vortex account</p>
+      </div>
 
-                <div class="text-left space-y-1.5 text-xs font-mono mb-4">
-                    <div class="flex justify-between gap-2"><span style="color: var(--muted);">NAME</span><span id="pass-name" class="font-medium truncate"></span></div>
-                    <div class="flex justify-between gap-2"><span style="color: var(--muted);">COLLEGE</span><span id="pass-college" class="font-semibold" style="color: var(--accent);"></span></div>
-                    <div class="flex justify-between gap-2"><span style="color: var(--muted);">TRACK</span><span id="pass-track" class="font-medium truncate"></span></div>
-                    <div class="flex justify-between gap-2"><span style="color: var(--muted);">PASS ID</span><span id="pass-id" class="font-semibold"></span></div>
-                </div>
+      <form id="loginForm" method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
 
-                <div class="bg-white p-2.5 rounded-lg w-32 h-32 mx-auto border" style="border-color: var(--rule);">
-                    <canvas id="qr-canvas" width="108" height="108"></canvas>
-                </div>
-
-                <p class="font-mono text-[10px] mt-3" style="color: var(--muted);">DATE: COMING SOON &bull; ID REQUIRED</p>
-            </div>
-
-            <div class="flex gap-2 mt-4">
-                <button id="print-pass-btn" type="button" class="accent-btn flex-1 py-2.5 rounded-full text-xs font-medium">Print Pass</button>
-                <button id="download-pass-btn" type="button" class="flex-1 py-2.5 rounded-full text-xs font-medium border" style="border-color: var(--rule);">Download PNG</button>
-            </div>
+        <div class="input-group">
+          <input
+            type="text"
+            id="identifier"
+            name="identifier"
+            placeholder="Email or Roll Number"
+            required
+          />
         </div>
-    </div>
 
-    <script>
-        // Theme persistence (defaults to dark, respects localStorage)
-        const rootEl = document.documentElement;
-        const savedTheme = localStorage.getItem('code-vortex-theme');
-        if (savedTheme === 'light') {
-            rootEl.classList.remove('dark');
-        } else {
-            rootEl.classList.add('dark');
-        }
+        <div class="input-group">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+          <button type="button" class="toggle-password" id="togglePassword">
+            Show
+          </button>
+        </div>
 
-        document.getElementById('theme-toggle').addEventListener('click', () => {
-            const isDark = rootEl.classList.toggle('dark');
-            localStorage.setItem('code-vortex-theme', isDark ? 'dark' : 'light');
-            applyFilterStyles();
-        });
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe" name="remember_me" />
+            <span>Remember Me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
 
-        // Tracks data
-        const tracks = [
-            {
-                id: 'hackathon',
-                title: 'Hackathon',
-                category: 'Hackathon',
-                format: 'Teams up to 4',
-                summary: 'Build a working prototype for a real campus problem.',
-                rules: [
-                    'Open to SRGI, SRIT, and SRCC students only.',
-                    'Original code written during the event window.',
-                    'Bring your own laptop and charger.'
-                ]
-            },
-            {
-                id: 'coding',
-                title: 'Competitive Coding',
-                category: 'Coding',
-                format: 'Solo',
-                summary: 'Timed algorithmic problem solving across core data structures.',
-                rules: [
-                    'Individual participation only.',
-                    'No AI assistants or external code snippets.',
-                    'Ranked by accuracy and completion time.'
-                ]
-            },
-            {
-                id: 'uiux',
-                title: 'UI/UX Sprint',
-                category: 'Design',
-                format: 'Solo or Duo',
-                summary: 'Design a clean, usable interface from a live prompt.',
-                rules: [
-                    'Figma or lightweight web prototypes allowed.',
-                    'Focus on hierarchy, clarity, and accessibility.',
-                    'Short walkthrough required during judging.'
-                ]
-            },
-            {
-                id: 'talk',
-                title: 'Tech Talk',
-                category: 'Talks',
-                format: 'Open Session',
-                summary: 'Practical talks from student builders on shipping software.',
-                rules: [
-                    'Free entry with a valid QR pass.',
-                    'College ID card checked at the door.',
-                    'Interactive Q&A at the end of each session.'
-                ]
-            }
-        ];
+        <button type="submit" class="btn-login" id="loginBtn">Login &rarr;</button>
 
-        let activeFilter = 'All';
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
 
-        function applyFilterStyles() {
-            const isDark = rootEl.classList.contains('dark');
-            document.querySelectorAll('.filter-pill').forEach((btn) => {
-                const isActive = btn.dataset.filter === activeFilter;
-                if (isActive) {
-                    btn.style.backgroundColor = 'var(--accent)';
-                    btn.style.borderColor = 'var(--accent)';
-                    btn.style.color = '#FFFFFF';
-                } else {
-                    btn.style.backgroundColor = 'transparent';
-                    btn.style.borderColor = 'var(--rule)';
-                    btn.style.color = isDark ? '#9A9C9F' : '#5A5955';
-                }
-            });
-        }
+      <div class="divider"><span>OR</span></div>
 
-        function renderTracks() {
-            const container = document.getElementById('tracks-list');
-            const items = activeFilter === 'All'
-                ? tracks
-                : tracks.filter((t) => t.category === activeFilter);
+      <button type="button" class="btn-google" id="googleBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Google
+      </button>
 
-            container.innerHTML = items.map((t) => `
-                <button type="button" data-track-id="${t.id}"
-                    class="track-row w-full py-5 hairline-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left group transition-opacity hover:opacity-80">
-                    <div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-base sm:text-lg font-medium">${t.title}</span>
-                            <span class="font-mono text-xs" style="color: var(--muted);">${t.format}</span>
-                        </div>
-                        <p class="text-sm mt-0.5" style="color: var(--muted);">${t.summary}</p>
-                    </div>
-                    <span class="font-mono text-xs shrink-0" style="color: var(--accent);">Rules &rarr;</span>
-                </button>
-            `).join('');
+      <p class="signup-prompt">
+        Don't have an account? <a href="#">Sign Up</a>
+      </p>
+    </section>
+  </main>
 
-            container.querySelectorAll('.track-row').forEach((row) => {
-                row.addEventListener('click', () => openRulesModal(row.dataset.trackId));
-            });
-        }
+  <script>
+    const passwordInput = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const loginForm = document.getElementById('loginForm');
+    const statusMsg = document.getElementById('statusMsg');
 
-        document.querySelectorAll('.filter-pill').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                activeFilter = btn.dataset.filter;
-                applyFilterStyles();
-                renderTracks();
-            });
-        });
+    // Toggle password visibility
+    togglePasswordBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+    });
 
-        applyFilterStyles();
-        renderTracks();
+    // Basic frontend validation before submitting to Django
+    loginForm.addEventListener('submit', (e) => {
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = passwordInput.value;
 
-        // Rules modal
-        const rulesModal = document.getElementById('rules-modal');
-        function openRulesModal(id) {
-            const track = tracks.find((t) => t.id === id);
-            if (!track) return;
-            document.getElementById('rules-category').textContent = track.category;
-            document.getElementById('rules-title').textContent = track.title;
-            document.getElementById('rules-list').innerHTML = track.rules.map((r) => `<li>${r}</li>`).join('');
-            document.getElementById('reg-track').value = track.title;
-            rulesModal.classList.remove('hidden');
-            rulesModal.classList.add('flex');
-        }
-        function closeRulesModal() {
-            rulesModal.classList.add('hidden');
-            rulesModal.classList.remove('flex');
-        }
-        document.getElementById('close-rules').addEventListener('click', closeRulesModal);
-        document.getElementById('rules-register-btn').addEventListener('click', closeRulesModal);
-        rulesModal.addEventListener('click', (e) => { if (e.target === rulesModal) closeRulesModal(); });
+      if (!identifier || !password) {
+        e.preventDefault();
+        statusMsg.className = 'status-msg status-error';
+        statusMsg.textContent = 'Please enter both Email/Roll Number and Password.';
+      }
+    });
 
-        // FAQ accordion
-        document.querySelectorAll('.faq-trigger').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const item = btn.closest('.faq-item');
-                const wasOpen = item.classList.contains('open');
-                document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
-                if (!wasOpen) item.classList.add('open');
-            });
-        });
-
-        // Deterministic QR matrix renderer
-        function drawQrCode(seed) {
-            const canvas = document.getElementById('qr-canvas');
-            const ctx = canvas.getContext('2d');
-            const cells = 11;
-            const size = canvas.width / cells;
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#121212';
-
-            const drawFinder = (gx, gy) => {
-                ctx.fillRect(gx * size, gy * size, 3 * size, 3 * size);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(gx * size + size * 0.45, gy * size + size * 0.45, 2.1 * size, 2.1 * size);
-                ctx.fillStyle = '#121212';
-                ctx.fillRect(gx * size + size * 0.9, gy * size + size * 0.9, 1.2 * size, 1.2 * size);
-            };
-            drawFinder(0, 0);
-            drawFinder(cells - 3, 0);
-            drawFinder(0, cells - 3);
-
-            let hash = 2166136261;
-            for (let i = 0; i < seed.length; i++) {
-                hash ^= seed.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-
-            for (let r = 0; r < cells; r++) {
-                for (let c = 0; c < cells; c++) {
-                    const finder = (r < 4 && c < 4) || (r < 4 && c > cells - 5) || (r > cells - 5 && c < 4);
-                    if (finder) continue;
-                    hash ^= hash >>> 13;
-                    hash = Math.imul(hash, 1274126177);
-                    if ((hash >>> 0) % 2 === 0) {
-                        ctx.fillRect(c * size + 1, r * size + 1, size - 2, size - 2);
-                    }
-                }
-            }
-        }
-
-        // Registration + Pass modal
-        const passModal = document.getElementById('pass-modal');
-        let lastPassData = null;
-
-        document.getElementById('reg-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const college = document.getElementById('reg-college').value;
-            const track = document.getElementById('reg-track').value;
-            const passId = 'CV-' + Math.floor(100000 + Math.random() * 900000);
-
-            lastPassData = { name, email, college, track, passId };
-
-            document.getElementById('pass-name').textContent = name;
-            document.getElementById('pass-college').textContent = college;
-            document.getElementById('pass-track').textContent = track;
-            document.getElementById('pass-id').textContent = passId;
-
-            drawQrCode(`${passId}|${college}|${email}`);
-
-            passModal.classList.remove('hidden');
-            passModal.classList.add('flex');
-        });
-
-        function closePassModal() {
-            passModal.classList.add('hidden');
-            passModal.classList.remove('flex');
-        }
-        document.getElementById('close-pass').addEventListener('click', closePassModal);
-        passModal.addEventListener('click', (e) => { if (e.target === passModal) closePassModal(); });
-
-        document.getElementById('print-pass-btn').addEventListener('click', () => window.print());
-
-        document.getElementById('download-pass-btn').addEventListener('click', () => {
-            if (!lastPassData) return;
-            const out = document.createElement('canvas');
-            out.width = 560;
-            out.height = 700;
-            const ctx = out.getContext('2d');
-            const accent = rootEl.classList.contains('dark') ? '#FF5733' : '#E03E1A';
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, out.width, out.height);
-            ctx.strokeStyle = '#121212';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(24, 24, out.width - 48, out.height - 48);
-
-            ctx.fillStyle = '#121212';
-            ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('CODE VORTEX', 56, 86);
-
-            ctx.fillStyle = accent;
-            ctx.font = 'bold 18px "JetBrains Mono", monospace';
-            ctx.fillText('FREE PASS', 395, 84);
-
-            ctx.fillStyle = '#121212';
-            ctx.font = '20px "JetBrains Mono", monospace';
-            ctx.fillText(`NAME:    ${lastPassData.name}`, 56, 165);
-            ctx.fillText(`COLLEGE: ${lastPassData.college}`, 56, 210);
-            ctx.fillText(`TRACK:   ${lastPassData.track}`, 56, 255);
-            ctx.fillText(`PASS ID: ${lastPassData.passId}`, 56, 300);
-
-            const qr = document.getElementById('qr-canvas');
-            ctx.drawImage(qr, 166, 355, 228, 228);
-
-            ctx.fillStyle = '#5A5955';
-            ctx.font = '16px "JetBrains Mono", monospace';
-            ctx.fillText('DATE: COMING SOON • ID REQUIRED', 112, 632);
-
-            const link = document.createElement('a');
-            link.download = `${lastPassData.passId}-code-vortex.png`;
-            link.href = out.toDataURL('image/png');
-            link.click();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeRulesModal();
-                closePassModal();
-            }
-        });
-    </script>
+    // Google OAuth button placeholder
+    document.getElementById('googleBtn').addEventListener('click', () => {
+      alert('Connect this button to django-allauth or your Google OAuth view.');
+    });
+  </script>
 </body>
 </html>
