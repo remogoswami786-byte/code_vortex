@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex - Student Sign Up</title>
+  <link rel="stylesheet" href="{% static 'login/style.css' %}" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-icon">V</div>
+      <span>Vortex</span>
+    </div>
+    <nav class="nav-links">
+      <a href="{% url 'login' %}" class="btn-signup-nav">Login</a>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <section class="brand-panel">
+      <h2>Join</h2>
+      <h1>Vortex</h1>
+      <p>Create your student account to explore events, contests, and certificates.</p>
+      <div class="brand-divider"></div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-header">
+        <h2>Student Sign Up</h2>
+        <p>Create your Vortex account</p>
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="status-msg {% if message.tags == 'error' %}status-error{% else %}status-success{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+
+        <div class="input-group">
+          <input type="text" name="full_name" placeholder="Full Name" required />
+        </div>
+
+        <div class="input-group">
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+
+        <div class="input-group">
+          <input type="text" name="roll_number" placeholder="Roll Number (e.g., 0228AS241012)" required />
+        </div>
+
+        <div class="input-group">
+          <select name="semester" required style="width:100%; padding:14px 16px; border:1.5px solid #e2e0ea; border-radius:10px; font-size:0.95rem; background:#fff; color:#1c102b; outline:none;">
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+            <option value="Semester 7">Semester 7</option>
+            <option value="Semester 8">Semester 8</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="signupPassword" name="password" placeholder="Create Password" required />
+          <button type="button" class="toggle-password" onclick="togglePass('signupPassword', this)">Show</button>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm Password" required />
+          <button type="button" class="toggle-password" onclick="togglePass('confirmPassword', this)">Show</button>
+        </div>
+
+        <button type="submit" class="btn-login">Create Account &rarr;</button>
+      </form>
+
+      <p class="signup-prompt">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    function togglePass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex - Student Dashboard</title>
+  <link rel="stylesheet" href="{% static 'login/dashboard.css' %}" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">V</div>
+        <div class="brand-text">
+          <h2>Vortex</h2>
+          <span>STUDENT PORTAL</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">⊞</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('Events & Workshops')">
+          <span class="nav-icon">📅</span> Events &amp; Workshops
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('Contests & Hackathons')">
+          <span class="nav-icon">🏆</span> Contests &amp; Hackathons
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('My Registrations')">
+          <span class="nav-icon">☑</span> My Registrations
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('Leaderboard & Badges')">
+          <span class="nav-icon">🏅</span> Leaderboard &amp; Badges
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('Certificates')">
+          <span class="nav-icon">🎖</span> Certificates
+        </a>
+        <a href="#" class="nav-item" onclick="showComingSoon('Settings')">
+          <span class="nav-icon">⚙</span> Settings
+        </a>
+      </nav>
+
+      <!-- Dynamic Logged-in User Profile -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          {% if request.user.is_authenticated %}
+            {{ request.user.first_name|slice:":1"|upper|default:request.user.username|slice:":1"|upper }}
+          {% else %}
+            S
+          {% endif %}
+        </div>
+        <div class="profile-info">
+          <strong>
+            {% if request.user.is_authenticated %}
+              {{ request.user.get_full_name|default:request.user.username }}
+            {% else %}
+              Student
+            {% endif %}
+          </strong>
+          <span>
+            {% if request.user.is_authenticated %}
+              {{ request.user.username }}
+            {% else %}
+              Not logged in
+            {% endif %}
+          </span>
+        </div>
+        <a href="{% url 'login' %}" class="logout-btn" title="Logout">↪</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1>Vortex <span>/ Student Dashboard</span></h1>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search events, hackathons, contests..." />
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn-discover" onclick="showComingSoon('Discover Opportunities')">
+            + Discover Opportunities
+          </button>
+          <span class="semester-badge">Semester 5 | Autumn 2026</span>
+          <div class="topbar-avatar">
+            {% if request.user.is_authenticated %}
+              {{ request.user.first_name|slice:":1"|upper|default:request.user.username|slice:":1"|upper }}
+            {% else %}
+              S
+            {% endif %}
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content Grid -->
+      <main class="content-grid">
+        <!-- Center Column -->
+        <div class="center-column">
+          <!-- Welcome Banner with Dynamic First Name -->
+          <section class="welcome-banner">
+            <div class="welcome-text">
+              <h2>
+                Welcome back,
+                {% if request.user.is_authenticated %}
+                  {{ request.user.first_name|default:request.user.username }}!
+                {% else %}
+                  Student!
+                {% endif %}
+                👋
+              </h2>
+              <p>Track your events, contests, and certificates all in one place.</p>
+              <button class="btn-schedule" onclick="scrollToSchedule()">
+                View Today's Schedule &rarr;
+              </button>
+            </div>
+            <div class="welcome-art">
+              <div class="art-circle">💻</div>
+            </div>
+          </section>
+
+          <!-- KPI Metric Cards -->
+          <section class="kpi-grid">
+            <div class="kpi-card" onclick="showComingSoon('Upcoming Events')" style="cursor:pointer;">
+              <div class="kpi-top">
+                <span class="kpi-icon coral">📅</span>
+                <span class="kpi-value">4</span>
+              </div>
+              <h3>Upcoming Events</h3>
+              <p>2 registered this week</p>
+            </div>
+
+            <div class="kpi-card" onclick="showComingSoon('Active Contests')" style="cursor:pointer;">
+              <div class="kpi-top">
+                <span class="kpi-icon gold">🏆</span>
+                <span class="kpi-value">2</span>
+              </div>
+              <h3>Active Contests</h3>
+              <p>Rank #14 overall</p>
+            </div>
+
+            <div class="kpi-card" onclick="showComingSoon('Total Participations')" style="cursor:pointer;">
+              <div class="kpi-top">
+                <span class="kpi-icon purple">🚀</span>
+                <span class="kpi-value">12</span>
+              </div>
+              <h3>Total Participations</h3>
+              <p>Across all programs</p>
+            </div>
+
+            <div class="kpi-card" onclick="showComingSoon('Certificates Earned')" style="cursor:pointer;">
+              <div class="kpi-top">
+                <span class="kpi-icon coral">🎖</span>
+                <span class="kpi-value">6</span>
