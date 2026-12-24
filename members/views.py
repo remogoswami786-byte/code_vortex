@@ -68,7 +68,7 @@ def signup_view(request):
         )
 
         messages.success(request, 'Account created! Now log in..')
-        return redirect('login')
+        return redirect('members:login')
 
     return render(request, 'student/signup.html')
 
@@ -93,7 +93,7 @@ def login_view(request):
             # Agar Remember Me check nahi hai to browser band hote hi logout
             if not remember_me:
                 request.session.set_expiry(0)
-            return redirect('dashboard')
+            return redirect('members:dashboard')
         else:
             messages.error(request, 'Wrong Email/Roll Number ya Password!')
 
@@ -117,4 +117,4 @@ def dashboard_view(request):
 # 4. Logout View
 def logout_view(request):
     logout(request)
-    return redirect('login')
+    return redirect('members:login')

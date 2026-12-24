@@ -15,7 +15,7 @@
       <span>Vortex</span>
     </div>
     <nav class="nav-links">
-      <a href="{% url 'login' %}" class="btn-signup-nav">Login</a>
+      <a href="{% url 'members:login' %}" class="btn-signup-nav">Login</a>
     </nav>
   </header>
 
@@ -41,7 +41,7 @@
         {% endfor %}
       {% endif %}
 
-      <form method="POST" action="{% url 'signup' %}">
+      <form method="POST" action="{% url 'members:signup' %}">
         {% csrf_token %}
 
         <div class="input-group">
@@ -83,7 +83,7 @@
       </form>
 
       <p class="signup-prompt">
-        Already have an account? <a href="{% url 'login' %}">Login</a>
+        Already have an account? <a href="{% url 'members:login' %}">Login</a>
       </p>
     </section>
   </main>

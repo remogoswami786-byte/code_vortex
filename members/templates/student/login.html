@@ -19,7 +19,7 @@
       <a href="#">Events</a>
       <a href="#">Contests</a>
       <a href="#">Volunteer</a>
-      <a href="{% url 'signup' %}" class="btn-signup-nav">Sign Up</a>
+      <a href="{% url 'members:signup' %}" class="btn-signup-nav">Sign Up</a>
     </nav>
   </header>
 
@@ -37,7 +37,7 @@
         <p>Access your Vortex account</p>
       </div>
 
-      <form id="loginForm" method="POST" action="{% url 'login' %}">
+      <form id="loginForm" method="POST" action="{% url 'members:login' %}">
         {% csrf_token %}
 
         <div class="input-group">
@@ -89,7 +89,7 @@
       </button>
 
       <p class="signup-prompt">
-        Don't have an account? <a href="#">Sign Up</a>
+        Don't have an account? <a href="{% url 'members:signup' %}">Sign Up</a>
       </p>
     </section>
   </main>
