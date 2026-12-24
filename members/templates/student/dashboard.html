@@ -10,6 +10,7 @@
 <body>
 
   <div class="dashboard-layout">
+
     <!-- Left Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
@@ -24,21 +25,27 @@
         <a href="{% url 'members:dashboard' %}" class="nav-item active">
           <span class="nav-icon">⊞</span> Dashboard
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('Events & Workshops', event)">
           <span class="nav-icon">📅</span> Events &amp; Workshops
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('Contests & Hackathons', event)">
           <span class="nav-icon">🏆</span> Contests &amp; Hackathons
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('My Registrations', event)">
           <span class="nav-icon">☑</span> My Registrations
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('Leaderboard & Badges', event)">
           <span class="nav-icon">🏅</span> Leaderboard &amp; Badges
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('Certificates', event)">
           <span class="nav-icon">🎖</span> Certificates
         </a>
+
         <a href="#" class="nav-item" onclick="showComingSoon('Settings', event)">
           <span class="nav-icon">⚙</span> Settings
         </a>
@@ -53,6 +60,7 @@
             S
           {% endif %}
         </div>
+
         <div class="profile-info">
           <strong>
             {% if request.user.is_authenticated %}
@@ -61,14 +69,17 @@
               Student
             {% endif %}
           </strong>
+
           <span>{{ roll_number|default:request.user.username }}</span>
         </div>
+
         <a href="{% url 'members:logout' %}" class="logout-btn" title="Logout">↪</a>
       </div>
     </aside>
 
     <!-- Main Area -->
     <div class="main-wrapper">
+
       <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
@@ -85,7 +96,9 @@
           <button class="btn-discover" onclick="showComingSoon('Discover Opportunities')">
             + Discover Opportunities
           </button>
+
           <span class="semester-badge">{{ semester|default:"Semester -" }}</span>
+
           <div class="topbar-avatar">
             {% if request.user.is_authenticated %}
               {{ request.user.first_name|slice:":1"|upper|default:request.user.username|slice:":1"|upper }}
@@ -98,8 +111,10 @@
 
       <!-- Dashboard Content Grid -->
       <main class="content-grid">
+
         <!-- Center Column -->
         <div class="center-column">
+
           <!-- Welcome Banner -->
           <section class="welcome-banner">
             <div class="welcome-text">
@@ -112,11 +127,14 @@
                 {% endif %}
                 👋
               </h2>
+
               <p>Track your events, contests, and certificates all in one place.</p>
+
               <button class="btn-schedule" onclick="scrollToSchedule()">
                 View Today's Schedule &rarr;
               </button>
             </div>
+
             <div class="welcome-art">
               <div class="art-circle">💻</div>
             </div>
@@ -124,6 +142,7 @@
 
           <!-- Dynamic KPI Cards -->
           <section class="kpi-grid">
+
             <div class="kpi-card" onclick="showComingSoon('Upcoming Events')" style="cursor:pointer;">
               <div class="kpi-top">
                 <span class="kpi-icon coral">📅</span>
@@ -159,17 +178,20 @@
               <h3>Certificates Earned</h3>
               <p>Verified credentials</p>
             </div>
+
           </section>
 
           <!-- Bottom Two-Column Section -->
           <section class="lower-grid">
+
             <div class="panel-card">
               <div class="panel-header">
                 <h3>My Registered Events &amp; Contests</h3>
                 <a href="#" class="view-all" onclick="showComingSoon('All Registered Events', event)">View All &rarr;</a>
               </div>
+
               <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
-                Abhi aapne kisi event me register nahi kiya hai. Jaldi hi naye events yahan dikhenge!
+                You haven't registered for any events yet. New events will appear here soon!
               </p>
             </div>
 
@@ -177,21 +199,25 @@
               <div class="panel-header">
                 <h3>Important Semester Announcements</h3>
               </div>
+
               <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
-                Abhi koi nayi announcement nahi hai.
+                There are no new announcements at the moment.
               </p>
             </div>
+
           </section>
         </div>
 
         <!-- Right Widget Column -->
         <aside class="right-column">
+
           <div class="panel-card" id="scheduleCard">
             <div class="panel-header">
               <h3>Today's Schedule &amp; Reminders</h3>
             </div>
+
             <p style="color:#6c6a75; font-size:0.86rem;">
-              Aaj ke liye koi reminder set nahi hai.
+              You have no reminders scheduled for today.
             </p>
           </div>
 
@@ -199,39 +225,49 @@
             <div class="panel-header">
               <h3>Leaderboard &amp; Badges</h3>
             </div>
+
             <div class="rank-row">
               <strong>Rank -</strong>
               <span class="xp-text">0 XP</span>
             </div>
+
             <div class="xp-bar">
               <div class="xp-fill" style="width: 5%;"></div>
             </div>
-            <p style="color:#6c6a75; font-size:0.82rem;">Events me participate karke XP aur badges kamayein!</p>
+
+            <p style="color:#6c6a75; font-size:0.82rem;">
+              Participate in events to earn XP points and badges!
+            </p>
           </div>
 
           <div class="panel-card">
             <div class="panel-header">
               <h3>Quick Actions</h3>
             </div>
+
             <div class="quick-actions-grid">
               <button class="action-btn" onclick="showComingSoon('Find a Team')">
                 <span>👥</span>
                 Find a Team
               </button>
+
               <button class="action-btn" onclick="showComingSoon('My Submissions')">
                 <span>📄</span>
                 My Submissions
               </button>
+
               <button class="action-btn" onclick="showComingSoon('Download ID Card')">
                 <span>🪪</span>
                 Download ID Card
               </button>
+
               <button class="action-btn" onclick="showComingSoon('Request Certificate')">
                 <span>🎖</span>
                 Request Certificate
               </button>
             </div>
           </div>
+
         </aside>
       </main>
     </div>
@@ -241,10 +277,13 @@
   <div class="modal-overlay" id="comingSoonModal">
     <div class="modal-box" style="text-align: center;">
       <div style="font-size: 2.2rem;">🚀</div>
+
       <h3 id="comingSoonTitle">Feature Coming Soon!</h3>
+
       <p style="color: #6c6a75; font-size: 0.9rem;">
-        Yeh feature abhi development me hai aur jald hi launch hoga.
+        This feature is currently under development and will be launched soon.
       </p>
+
       <button class="btn-discover" onclick="closeComingSoon()" style="margin-top: 8px;">OK</button>
     </div>
   </div>
@@ -252,6 +291,7 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const sidebar = document.getElementById('sidebar');
+
     menuToggle.addEventListener('click', () => {
       sidebar.classList.toggle('open');
     });
@@ -261,9 +301,13 @@
     }
 
     const comingSoonModal = document.getElementById('comingSoonModal');
+
     function showComingSoon(featureName, e) {
       if (e) e.preventDefault();
-      document.getElementById('comingSoonTitle').textContent = featureName + ' — Coming Soon!';
+
+      document.getElementById('comingSoonTitle').textContent =
+        featureName + ' — Coming Soon!';
+
       comingSoonModal.classList.add('show');
     }
 
@@ -275,5 +319,6 @@
       if (e.target === comingSoonModal) closeComingSoon();
     });
   </script>
+
 </body>
 </html>

@@ -15,11 +15,30 @@ from .models import StudentProfile
 
 # def remo(request):
 #     return HttpResponse("Hello, Remo")
+from django.shortcuts import render
 
-# def greet(request, name):
-#     return render(request, "student/greet.html",{
-#         "name": name.capitalize()
-#     })
+
+def contact_view(request):
+    context = {
+        "brand_name": "Code Vortex",
+        "location": "Shri Ram Group of Institutions (SRGI), Jabalpur",
+        "email": "codevortexsrgi@gmail.com",
+        "instagram_url": "https://www.instagram.com/code_vortex_club?knvt=aGF0emoycDU1MXNy",
+        "instagram_handle": "@code_vortex_club",
+        "contacts": [
+            {
+                "name": "Kamal Rai",
+                "phone_display": "+91 88894 25163",
+                "phone_raw": "8889425163",
+            },
+            {
+                "name": "Shachi Jain",
+                "phone_display": "+91 88392 92995",
+                "phone_raw": "8839292995",
+            },
+        ],
+    }
+    return render(request, "student/contact_us.html", context)
 
 
 

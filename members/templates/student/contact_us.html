@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — {{ brand_name }} | SRGI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F5FA;
+      color: #1A132F;
+    }
+    .vortex-gradient {
+      background: linear-gradient(135deg, #1A0F35 0%, #2D1854 40%, #4A255E 75%, #6E3A4B 100%);
+    }
+    .vortex-logo-bg {
+      background: linear-gradient(135deg, #6366F1 0%, #E47354 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-[#1E1136] text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg vortex-logo-bg flex items-center justify-center font-extrabold text-sm text-white shadow">
+          V
+        </span>
+        <span class="font-bold text-lg tracking-tight">{{ brand_name }}</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/events/" class="hover:text-white transition">Events</a>
+        <a href="/contests/" class="hover:text-white transition">Contests</a>
+        <a href="/volunteer/" class="hover:text-white transition">Volunteer</a>
+      </nav>
+
+      <a href="#quick-connect" class="bg-[#E47354] hover:bg-[#D66345] text-white text-sm font-semibold px-4 py-2 rounded-full transition shadow-sm">
+        Connect Now
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="vortex-gradient text-white py-16 sm:py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest bg-white/10 border border-white/15 px-3 py-1 rounded-full mb-4 text-[#F8B4A0]">
+        Get in Touch
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+        Contact <span class="text-[#E47354]">{{ brand_name }}</span>
+      </h1>
+      <p class="text-white/80 text-base sm:text-lg max-w-2xl mx-auto">
+        Build and run by students of SRGI. Reach out to our team for events, collaborations, or volunteer opportunities.
+      </p>
+      <div class="w-16 h-1 bg-[#E47354] rounded-full mx-auto mt-6"></div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 -mt-8 pb-16 space-y-12">
+
+    <!-- Contact Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      {% for person in contacts %}
+      <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-11 h-11 rounded-xl {% if forloop.first %}bg-[#FDF2EE] text-[#E47354]{% else %}bg-[#F3EFFA] text-[#4A255E]{% endif %} flex items-center justify-center mb-4">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-[#1A132F] text-base">{{ person.name }}</h3>
+          <p class="text-xs text-[#5A576B] mb-2">Student Coordinator</p>
+          <p class="text-sm font-semibold text-[#1A132F]">{{ person.phone_display }}</p>
+        </div>
+        <div class="flex items-center gap-2 mt-4 pt-3 border-t border-gray-100">
+          <a href="tel:+91{{ person.phone_raw }}" class="flex-1 text-center text-xs font-semibold bg-[#1E1136] hover:bg-[#2D1854] text-white py-2 rounded-lg transition">
+            Call
+          </a>
+          <button onclick="copyText('{{ person.phone_raw }}', '{{ person.name }} number copied!')" class="px-3 py-2 text-xs font-semibold border border-[#E5E7EB] hover:bg-gray-50 text-[#5A576B] rounded-lg transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Email Card -->
+      <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-11 h-11 rounded-xl bg-[#FDF2EE] text-[#E47354] flex items-center justify-center mb-4">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-[#1A132F] text-base">Email Us</h3>
+          <p class="text-xs text-[#5A576B] mb-2">Official Club Email</p>
+          <p class="text-sm font-semibold text-[#1A132F] break-all">{{ email }}</p>
+        </div>
+        <div class="flex items-center gap-2 mt-4 pt-3 border-t border-gray-100">
+          <a href="mailto:{{ email }}" class="flex-1 text-center text-xs font-semibold bg-[#E47354] hover:bg-[#D66345] text-white py-2 rounded-lg transition">
+            Send Email
+          </a>
+          <button onclick="copyText('{{ email }}', 'Email copied!')" class="px-3 py-2 text-xs font-semibold border border-[#E5E7EB] hover:bg-gray-50 text-[#5A576B] rounded-lg transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Location Card -->
+      <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-11 h-11 rounded-xl bg-[#F3EFFA] text-[#4A255E] flex items-center justify-center mb-4">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-[#1A132F] text-base">Campus Location</h3>
+          <p class="text-xs text-[#5A576B] mb-2">Meet us on campus</p>
+          <p class="text-sm font-semibold text-[#1A132F]">{{ location }}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-gray-100">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A255E]">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i> SRGI Campus, Jabalpur
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Connect & FAQ Section -->
+    <div id="quick-connect" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Quick Connect / Instagram Card -->
+      <div class="lg:col-span-5 vortex-gradient text-white rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-5">
+          <i data-lucide="instagram" class="w-6 h-6 text-[#F8B4A0]"></i>
+        </div>
+        <h2 class="text-2xl font-bold mb-2">Quick Connect</h2>
+        <p class="text-sm text-white/80 mb-6">
+          Connect directly with our coordinators or follow <span class="font-semibold text-white">{{ instagram_handle }}</span> for upcoming events, workshops, and updates.
+        </p>
+
+        <div class="space-y-3">
+          {% for person in contacts %}
+          <a href="tel:+91{{ person.phone_raw }}" class="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-4 py-3 text-sm font-medium transition">
+            <span>Call {{ person.name }}</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#F8B4A0]"></i>
+          </a>
+          {% endfor %}
+
+          <a href="mailto:{{ email }}" class="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-4 py-3 text-sm font-medium transition">
+            <span>Email {{ brand_name }}</span>
+            <i data-lucide="mail" class="w-4 h-4 text-[#F8B4A0]"></i>
+          </a>
+
+          <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-[#E47354] hover:bg-[#D66345] text-white font-semibold rounded-xl px-4 py-3 text-sm transition shadow">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1A132F] mb-1">Frequently Asked Questions</h2>
+        <p class="text-sm text-[#5A576B] mb-6">Quick answers about joining and participating in {{ brand_name }}.</p>
+
+        <div class="space-y-3" id="faq-container">
+          <!-- FAQ 1 -->
+          <div class="border border-[#E5E7EB] rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-4 py-3.5 text-left font-semibold text-sm text-[#1A132F] hover:bg-gray-50 transition">
+              <span>How can I join {{ brand_name }}?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-[#5A576B] transition-transform"></i>
+            </button>
+            <div class="hidden px-4 pb-4 text-sm text-[#5A576B]">
+              Reach out to Kamal Rai or Shachi Jain using the contact cards above, or message us on Instagram ({{ instagram_handle }}) to get added to the upcoming orientation and member list.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="border border-[#E5E7EB] rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-4 py-3.5 text-left font-semibold text-sm text-[#1A132F] hover:bg-gray-50 transition">
+              <span>Are events free for SRGI students?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-[#5A576B] transition-transform"></i>
+            </button>
+            <div class="hidden px-4 pb-4 text-sm text-[#5A576B]">
+              Most workshops, coding sessions, and community meetups are free for SRGI students. Specific hackathons or special events will clearly mention any details on the Events page.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="border border-[#E5E7EB] rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-4 py-3.5 text-left font-semibold text-sm text-[#1A132F] hover:bg-gray-50 transition">
+              <span>How can I volunteer or collaborate for an event?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-[#5A576B] transition-transform"></i>
+            </button>
+            <div class="hidden px-4 pb-4 text-sm text-[#5A576B]">
+              Contact our student coordinators directly via phone or email with your interest or proposal. We welcome students from all branches who want to help organize events.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="border border-[#E5E7EB] rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-4 py-3.5 text-left font-semibold text-sm text-[#1A132F] hover:bg-gray-50 transition">
+              <span>Where are club meetings held?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-[#5A576B] transition-transform"></i>
+            </button>
+            <div class="hidden px-4 pb-4 text-sm text-[#5A576B]">
+              All offline sessions and meetings take place at {{ location }}. Exact room numbers and schedules are shared on our Instagram and member portal.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1E1136] text-white/70 text-xs py-6 px-4 text-center">
+    <p>&copy; 2026 {{ brand_name }} — {{ location }}. Build and run by students of SRGI.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#1E1136] text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 z-50">
+    <i data-lucide="check-circle" class="w-4 h-4 text-[#E47354]"></i>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function copyText(text, message) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = message;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+      });
+    }
+
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      const isHidden = content.classList.contains('hidden');
+
+      document.querySelectorAll('#faq-container > div > div').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faq-container button i').forEach(i => i.classList.remove('rotate-180'));
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+  </script>
+</body>
+</html>
