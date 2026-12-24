@@ -55,15 +55,15 @@ def signup_view(request):
         # Validation checks
         if password != confirm_password:
             messages.error(request, 'Passwords match nahi kar rahe hain 🤷‍♂️!')
-            return redirect('signup')
+            return redirect('members:signup')
 
         if User.objects.filter(username=email).exists():
             messages.error(request, 'This email is already registered!😥')
-            return redirect('signup')
+            return redirect('members:signup')
 
         if StudentProfile.objects.filter(roll_number=roll_number).exists():
             messages.error(request, 'This roll number is already registered!!')
-            return redirect('signup')
+            return redirect('members:signup')
 
         # Name ko first_name aur last_name me split karna
         name_parts = full_name.split(' ', 1)
@@ -114,7 +114,7 @@ def login_view(request):
                 request.session.set_expiry(0)
             return redirect('members:dashboard')
         else:
-            messages.error(request, 'Wrong Email/Roll Number ya Password!')
+            messages.error(request, 'Wrong Email/Roll Number or Password!')
 
     return render(request, 'student/login.html')
 

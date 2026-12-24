@@ -17,8 +17,8 @@
     <nav class="nav-links">
       <a href="#">Home</a>
       <a href="#">Events</a>
-      <a href="{% url 'members:contact_us' %}">Contests</a>
       <a href="#">Volunteer</a>
+      <a href="{% url 'members:contact_us' %}">Help</a>
       <a href="{% url 'members:signup' %}" class="btn-signup-nav">Sign Up</a>
     </nav>
   </header>
@@ -74,6 +74,13 @@
         <button type="submit" class="btn-login" id="loginBtn">Login &rarr;</button>
 
         <div class="status-msg" id="statusMsg"></div>
+          {% if messages %}
+            {% for message in messages %}
+              <div class="status-msg status-error">
+                {{ message }}
+        </div>
+            {% endfor %}
+            {% endif %}
       </form>
 
       <div class="divider"><span>OR</span></div>
