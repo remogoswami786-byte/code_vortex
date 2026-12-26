@@ -1,0 +1,107 @@
+{% extends "myadmin/base.html" %}
+
+{% block title %}Attendance | Code Vortex Organizer Admin{% endblock %}
+
+{% block page_header %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold text-[#1F1235]">Attendance Management</h1>
+    <p class="text-sm text-[#645A7A]">
+      {% if selected_event %}
+        Showing turnout for <strong>{{ selected_event.name }}</strong> ({{ selected_event.date }}).
+      {% else %}
+        Showing turnout across all events.
+      {% endif %}
+    </p>
+  </div>
+  <form method="get" class="flex items-center gap-2">
+    <select name="event" onchange="this.form.submit()" class="px-3.5 py-2 text-sm rounded-lg border border-[#E6E8F0] bg-white focus:outline-none focus:border-[#3B1E66]">
+      <option value="All" {% if event_filter == 'All' %}selected{% endif %}>All Events</option>
+      {% for ev in events %}
+        <option value="{{ ev.pk }}" {% if event_filter == ev.pk|stringformat:"s" %}selected{% endif %}>{{ ev.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Attendance Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+  <div class="bento-card p-5">
+    <p class="text-xs font-medium text-[#645A7A]">Attendance Rate</p>
+    <p class="text-3xl font-extrabold text-[#3B1E66] mt-1">{{ attendance_pct }}%</p>
+  </div>
+  <div class="bento-card p-5">
+    <p class="text-xs font-medium text-[#645A7A]">Total Registered</p>
+    <p class="text-3xl font-extrabold text-[#1F1235] mt-1">{{ total_count }}</p>
+  </div>
+  <div class="bento-card p-5">
+    <p class="text-xs font-medium text-[#645A7A]">Participated</p>
+    <p class="text-3xl font-extrabold text-emerald-600 mt-1">{{ present_count }}</p>
+  </div>
+  <div class="bento-card p-5">
+    <p class="text-xs font-medium text-[#645A7A]">Absent / Not Joined</p>
+    <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ absent_count }}</p>
+  </div>
+</div>
+
+<!-- Present vs Absent Panels -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <!-- Participated -->
+  <div class="bento-card p-6 space-y-3">
+    <div class="flex items-center justify-between border-b border-[#E6E8F0] pb-3">
+      <h2 class="text-lg font-bold text-emerald-700">Participated ({{ present_count }})</h2>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Present</span>
+    </div>
+    <div class="space-y-2.5">
+      {% for member in present_members %}
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emerald-100 bg-emerald-50/40">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-[#1F1235] truncate">{{ member.name }}</p>
+            <p class="text-xs text-[#645A7A] truncate">{{ member.team|default:"Individual" }} &bull; {{ member.college|default:"—" }} &bull; {{ member.event.name }}</p>
+          </div>
+          <form method="post" action="{% url 'myadmin:participant_toggle_attendance' member.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="status" value="Not Joined" />
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 shrink-0">
+              Mark Absent
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-sm text-[#645A7A] text-center py-6">No participated members in this view.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Absent / Not Joined -->
+  <div class="bento-card p-6 space-y-3">
+    <div class="flex items-center justify-between border-b border-[#E6E8F0] pb-3">
+      <h2 class="text-lg font-bold text-rose-700">Not Joined / Absent ({{ absent_count }})</h2>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Pending</span>
+    </div>
+    <div class="space-y-2.5">
+      {% for member in absent_members %}
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-rose-100 bg-rose-50/40">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-[#1F1235] truncate">{{ member.name }}</p>
+            <p class="text-xs text-[#645A7A] truncate">{{ member.team|default:"Individual" }} &bull; {{ member.college|default:"—" }} &bull; {{ member.event.name }}</p>
+          </div>
+          <form method="post" action="{% url 'myadmin:participant_toggle_attendance' member.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="status" value="Participated" />
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shrink-0">
+              Mark Present
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-sm text-[#645A7A] text-center py-6">No absent members in this view.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

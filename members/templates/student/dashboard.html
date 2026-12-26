@@ -26,19 +26,19 @@
           <span class="nav-icon">⊞</span> Dashboard
         </a>
 
-        <a href="#" class="nav-item" onclick="showComingSoon('Events & Workshops', event)">
+        <a href="#eventsPanel" class="nav-item">
           <span class="nav-icon">📅</span> Events &amp; Workshops
         </a>
 
-        <a href="#" class="nav-item" onclick="showComingSoon('Contests & Hackathons', event)">
+        <a href="#eventsPanel" class="nav-item">
           <span class="nav-icon">🏆</span> Contests &amp; Hackathons
         </a>
 
-        <a href="#" class="nav-item" onclick="showComingSoon('My Registrations', event)">
+        <a href="#myRegistrationsPanel" class="nav-item">
           <span class="nav-icon">☑</span> My Registrations
         </a>
 
-        <a href="#" class="nav-item" onclick="showComingSoon('Leaderboard & Badges', event)">
+        <a href="#leaderboardCard" class="nav-item">
           <span class="nav-icon">🏅</span> Leaderboard &amp; Badges
         </a>
 
@@ -69,7 +69,6 @@
               Student
             {% endif %}
           </strong>
-
           <span>{{ roll_number|default:request.user.username }}</span>
         </div>
 
@@ -87,15 +86,21 @@
           <h1>Vortex <span>/ Student Dashboard</span></h1>
         </div>
 
-        <div class="search-box">
+        <form method="get" class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search events, hackathons, contests..." />
-        </div>
+          <input
+            type="text"
+            name="q"
+            id="searchInput"
+            value="{{ search_query }}"
+            placeholder="Search events, hackathons, contests..."
+          />
+        </form>
 
         <div class="topbar-right">
-          <button class="btn-discover" onclick="showComingSoon('Discover Opportunities')">
+          <a href="#eventsPanel" class="btn-discover" style="text-decoration:none; display:inline-flex; align-items:center;">
             + Discover Opportunities
-          </button>
+          </a>
 
           <span class="semester-badge">{{ semester|default:"Semester -" }}</span>
 
@@ -127,9 +132,7 @@
                 {% endif %}
                 👋
               </h2>
-
               <p>Track your events, contests, and certificates all in one place.</p>
-
               <button class="btn-schedule" onclick="scrollToSchedule()">
                 View Today's Schedule &rarr;
               </button>
@@ -142,33 +145,32 @@
 
           <!-- Dynamic KPI Cards -->
           <section class="kpi-grid">
-
-            <div class="kpi-card" onclick="showComingSoon('Upcoming Events')" style="cursor:pointer;">
+            <a href="#eventsPanel" class="kpi-card" style="cursor:pointer; text-decoration:none; color:inherit;">
               <div class="kpi-top">
                 <span class="kpi-icon coral">📅</span>
                 <span class="kpi-value">{{ upcoming_events_count|default:0 }}</span>
               </div>
               <h3>Upcoming Events</h3>
-              <p>Registered events</p>
-            </div>
+              <p>Scheduled by organizers</p>
+            </a>
 
-            <div class="kpi-card" onclick="showComingSoon('Active Contests')" style="cursor:pointer;">
+            <a href="#eventsPanel" class="kpi-card" style="cursor:pointer; text-decoration:none; color:inherit;">
               <div class="kpi-top">
                 <span class="kpi-icon gold">🏆</span>
                 <span class="kpi-value">{{ active_contests_count|default:0 }}</span>
               </div>
               <h3>Active Contests</h3>
-              <p>Ongoing contests</p>
-            </div>
+              <p>Live right now</p>
+            </a>
 
-            <div class="kpi-card" onclick="showComingSoon('Total Participations')" style="cursor:pointer;">
+            <a href="#myRegistrationsPanel" class="kpi-card" style="cursor:pointer; text-decoration:none; color:inherit;">
               <div class="kpi-top">
                 <span class="kpi-icon purple">🚀</span>
                 <span class="kpi-value">{{ total_participations_count|default:0 }}</span>
               </div>
               <h3>Total Participations</h3>
-              <p>Across all programs</p>
-            </div>
+              <p>Matched registrations</p>
+            </a>
 
             <div class="kpi-card" onclick="showComingSoon('Certificates Earned')" style="cursor:pointer;">
               <div class="kpi-top">
@@ -178,31 +180,73 @@
               <h3>Certificates Earned</h3>
               <p>Verified credentials</p>
             </div>
-
           </section>
 
           <!-- Bottom Two-Column Section -->
           <section class="lower-grid">
 
-            <div class="panel-card">
+            <!-- Live & Upcoming Events from myadmin -->
+            <div class="panel-card" id="eventsPanel">
               <div class="panel-header">
-                <h3>My Registered Events &amp; Contests</h3>
-                <a href="#" class="view-all" onclick="showComingSoon('All Registered Events', event)">View All &rarr;</a>
+                <h3>Live &amp; Upcoming Events</h3>
+                {% if search_query %}
+                  <a href="{% url 'members:dashboard' %}" class="view-all">Clear Search</a>
+                {% endif %}
               </div>
 
-              <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
-                You haven't registered for any events yet. New events will appear here soon!
-              </p>
+              {% if all_visible_events %}
+                <ul style="list-style:none; padding:0; margin:8px 0; display:grid; gap:10px;">
+                  {% for ev in all_visible_events %}
+                    <li style="padding:12px; border:1px solid #eceaf3; border-radius:10px; background:#fcfcfe;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <strong>{{ ev.name }}</strong>
+                        <span style="font-size:0.78rem; font-weight:600; color:{% if ev.status == 'Live Now' %}#e6764d{% else %}#3b1e66{% endif %};">
+                          {{ ev.status }}
+                        </span>
+                      </div>
+                      <div style="font-size:0.82rem; color:#6c6a75; margin-top:4px;">
+                        Date: {{ ev.date }} &bull; {{ ev.rounds.count }} Round{{ ev.rounds.count|pluralize }}
+                      </div>
+                      {% if ev.description %}
+                        <p style="font-size:0.83rem; color:#4b4856; margin-top:6px;">{{ ev.description }}</p>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
+                  No live or upcoming events found right now.
+                </p>
+              {% endif %}
             </div>
 
-            <div class="panel-card">
+            <!-- Student's Matched Registrations & Attendance -->
+            <div class="panel-card" id="myRegistrationsPanel">
               <div class="panel-header">
-                <h3>Important Semester Announcements</h3>
+                <h3>My Registered Events &amp; Contests</h3>
               </div>
 
-              <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
-                There are no new announcements at the moment.
-              </p>
+              {% if my_participations %}
+                <ul style="list-style:none; padding:0; margin:8px 0; display:grid; gap:10px;">
+                  {% for item in my_participations %}
+                    <li style="padding:12px; border:1px solid #eceaf3; border-radius:10px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <strong>{{ item.event.name }}</strong>
+                        <span style="font-size:0.78rem; font-weight:600; color:{% if item.status == 'Participated' %}#059669{% else %}#e11d48{% endif %};">
+                          {{ item.status }}
+                        </span>
+                      </div>
+                      <div style="font-size:0.82rem; color:#6c6a75; margin-top:4px;">
+                        Date: {{ item.event.date }}{% if item.team %} &bull; Team: {{ item.team }}{% endif %}
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p style="color:#6c6a75; font-size:0.9rem; padding:12px 0;">
+                  You haven't registered for any events yet. New events will appear here soon!
+                </p>
+              {% endif %}
             </div>
 
           </section>
@@ -216,23 +260,38 @@
               <h3>Today's Schedule &amp; Reminders</h3>
             </div>
 
-            <p style="color:#6c6a75; font-size:0.86rem;">
-              You have no reminders scheduled for today.
-            </p>
+            {% if live_events or upcoming_events %}
+              <ul style="list-style:none; padding:0; margin:6px 0; display:grid; gap:8px;">
+                {% for ev in live_events %}
+                  <li style="font-size:0.85rem; padding:8px 10px; border-radius:8px; background:#fff7ed; color:#9a3412;">
+                    <strong>LIVE:</strong> {{ ev.name }} ({{ ev.date }})
+                  </li>
+                {% endfor %}
+                {% for ev in upcoming_events|slice:":3" %}
+                  <li style="font-size:0.85rem; padding:8px 10px; border-radius:8px; background:#f5f3ff; color:#3b1e66;">
+                    <strong>Upcoming:</strong> {{ ev.name }} ({{ ev.date }})
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p style="color:#6c6a75; font-size:0.86rem;">
+                You have no reminders scheduled for today.
+              </p>
+            {% endif %}
           </div>
 
-          <div class="panel-card" onclick="showComingSoon('Leaderboard & Badges')" style="cursor:pointer;">
+          <div class="panel-card" id="leaderboardCard" onclick="showComingSoon('Leaderboard & Badges')" style="cursor:pointer;">
             <div class="panel-header">
               <h3>Leaderboard &amp; Badges</h3>
             </div>
 
             <div class="rank-row">
-              <strong>Rank -</strong>
-              <span class="xp-text">0 XP</span>
+              <strong>{% if xp_points %}Active{% else %}Rank -{% endif %}</strong>
+              <span class="xp-text">{{ xp_points|default:0 }} XP</span>
             </div>
 
             <div class="xp-bar">
-              <div class="xp-fill" style="width: 5%;"></div>
+              <div class="xp-fill" id="xpFill" data-xp-width="{{ xp_bar_width|default:5 }}"></div>
             </div>
 
             <p style="color:#6c6a75; font-size:0.82rem;">
@@ -277,13 +336,10 @@
   <div class="modal-overlay" id="comingSoonModal">
     <div class="modal-box" style="text-align: center;">
       <div style="font-size: 2.2rem;">🚀</div>
-
       <h3 id="comingSoonTitle">Feature Coming Soon!</h3>
-
       <p style="color: #6c6a75; font-size: 0.9rem;">
         This feature is currently under development and will be launched soon.
       </p>
-
       <button class="btn-discover" onclick="closeComingSoon()" style="margin-top: 8px;">OK</button>
     </div>
   </div>
@@ -300,14 +356,17 @@
       document.getElementById('scheduleCard').scrollIntoView({ behavior: 'smooth' });
     }
 
+    const xpFill = document.getElementById('xpFill');
+    if (xpFill) {
+      xpFill.style.width = (xpFill.dataset.xpWidth || 5) + '%';
+    }
+
     const comingSoonModal = document.getElementById('comingSoonModal');
 
     function showComingSoon(featureName, e) {
       if (e) e.preventDefault();
-
       document.getElementById('comingSoonTitle').textContent =
         featureName + ' — Coming Soon!';
-
       comingSoonModal.classList.add('show');
     }
 

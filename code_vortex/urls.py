@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include("members.urls")),
     path('members/', include("members.urls")),
+    path("myadmin/", include("myadmin.urls"))
 ]

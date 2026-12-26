@@ -1,0 +1,100 @@
+:root {
+  --cv-bg: #F5F6FA;
+  --cv-surface: #FFFFFF;
+  --cv-navy: #1E0F33;
+  --cv-purple: #3B1E66;
+  --cv-ink: #1F1235;
+  --cv-muted: #645A7A;
+  --cv-coral: #E6764D;
+  --cv-coral-hover: #D4633A;
+  --cv-border: #E6E8F0;
+}
+
+body {
+  background-color: var(--cv-bg);
+  color: var(--cv-ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.vortex-header {
+  background: linear-gradient(90deg, var(--cv-navy) 0%, var(--cv-purple) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.vortex-brand-badge {
+  background: linear-gradient(135deg, var(--cv-coral) 0%, #F29A63 100%);
+}
+
+.nav-link-pill {
+  color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link-pill:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.nav-link-pill.active {
+  background-color: #FFFFFF;
+  color: var(--cv-purple);
+  font-weight: 700;
+}
+
+.sidebar-link {
+  color: var(--cv-muted);
+  border-radius: 0.75rem;
+  transition: all 0.18s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #F2EFF9;
+  color: var(--cv-purple);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(90deg, var(--cv-navy) 0%, var(--cv-purple) 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(30, 15, 51, 0.18);
+}
+
+.bento-card {
+  background-color: var(--cv-surface);
+  border: 1px solid var(--cv-border);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(31, 18, 53, 0.04);
+}
+
+.btn-coral {
+  background-color: var(--cv-coral);
+  color: #FFFFFF;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-coral:hover {
+  background-color: var(--cv-coral-hover);
+}
+
+.btn-purple {
+  background-color: var(--cv-purple);
+  color: #FFFFFF;
+  transition: background-color 0.18s ease;
+}
+
+.btn-purple:hover {
+  background-color: var(--cv-navy);
+}
+
+.round-dot {
+  transition: transform 0.15s ease;
+}
+
+.round-dot:hover {
+  transform: scale(1.2);
+}
+
+.modal-backdrop {
+  background-color: rgba(18, 9, 31, 0.6);
+  backdrop-filter: blur(2px);
+}

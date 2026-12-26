@@ -1,0 +1,134 @@
+{% extends "myadmin/base.html" %}
+
+{% block title %}{{ event.name }} | Code Vortex Organizer Admin{% endblock %}
+
+{% block page_header %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <a href="{% url 'myadmin:events' %}" class="text-xs font-semibold text-[#3B1E66] hover:text-[#E6764D]">&larr; Back to Events</a>
+    <h1 class="text-2xl font-bold text-[#1F1235] mt-1">{{ event.name }}</h1>
+    <p class="text-sm text-[#645A7A]">{{ event.date }} &bull; {{ rounds|length }} Rounds &bull; {{ event.participated_count }}/{{ event.total_participants_count }} Joined ({{ event.attendance_percentage }}%)</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <a href="{% url 'myadmin:attendance' %}?event={{ event.pk }}" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#E6E8F0] bg-white text-[#3B1E66] hover:bg-purple-50">
+      View Attendance
+    </a>
+    <form method="post" action="{% url 'myadmin:event_delete' event.pk %}" onsubmit="return confirm('Delete {{ event.name|escapejs }}?');">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'myadmin:events' %}" />
+      <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100">
+        Delete Event
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <!-- Event Info & Edit Form -->
+  <div class="bento-card lg:col-span-5 p-6 h-fit">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold text-[#1F1235]">Event Information</h2>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {% if event.status == 'Live Now' %}bg-orange-100 text-[#E6764D]{% elif event.status == 'Completed' %}bg-emerald-100 text-emerald-700{% else %}bg-purple-100 text-[#3B1E66]{% endif %}">
+        {{ event.status }}
+      </span>
+    </div>
+
+    <form method="post" action="{% url 'myadmin:event_detail' event.pk %}" class="space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="update_event" />
+      {% for field in event_form %}
+        <div>
+          <label class="block text-xs font-semibold text-[#645A7A] mb-1">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p class="text-xs text-rose-600 mt-1">{{ field.errors|striptags }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn-purple w-full py-2.5 rounded-lg text-sm font-semibold">
+        Update Event Info
+      </button>
+    </form>
+  </div>
+
+  <!-- Rounds Management -->
+  <div class="bento-card lg:col-span-7 p-6 space-y-5">
+    <div class="flex items-center justify-between border-b border-[#E6E8F0] pb-3">
+      <div>
+        <h2 class="text-lg font-bold text-[#1F1235]">Rounds Management</h2>
+        <p class="text-xs text-[#645A7A]">Add, edit, cycle status, or remove rounds for this event.</p>
+      </div>
+    </div>
+
+    <!-- Add Round Form -->
+    <form method="post" action="{% url 'myadmin:event_detail' event.pk %}" class="grid grid-cols-1 sm:grid-cols-12 gap-3 p-4 rounded-xl bg-[#F9FAFC] border border-[#E6E8F0]">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_round" />
+      <div class="sm:col-span-2">
+        <label class="block text-[11px] font-semibold text-[#645A7A] mb-1">Order</label>
+        {{ round_form.order }}
+      </div>
+      <div class="sm:col-span-6">
+        <label class="block text-[11px] font-semibold text-[#645A7A] mb-1">Round Name</label>
+        {{ round_form.name }}
+      </div>
+      <div class="sm:col-span-4">
+        <label class="block text-[11px] font-semibold text-[#645A7A] mb-1">Status</label>
+        {{ round_form.status }}
+      </div>
+      <div class="sm:col-span-12 flex justify-end">
+        <button type="submit" class="btn-coral px-4 py-2 rounded-lg text-xs font-semibold">+ Add Round</button>
+      </div>
+    </form>
+
+    <!-- Rounds List -->
+    <div class="space-y-3">
+      {% for rd in rounds %}
+        <div class="p-4 rounded-xl border border-[#E6E8F0] bg-[#FCFCFE] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full {% if rd.status == 'Live Now' %}bg-[#E6764D] ring-2 ring-orange-200{% elif rd.status == 'Completed' %}bg-emerald-500{% else %}bg-gray-300{% endif %}"></span>
+              <span class="text-sm font-bold text-[#1F1235]">#{{ rd.order }} &mdash; {{ rd.name }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <form method="post" action="{% url 'myadmin:round_update' event.pk rd.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="cycle" value="1" />
+                <button type="submit" class="px-2.5 py-1 rounded-full text-xs font-semibold {% if rd.status == 'Live Now' %}bg-orange-100 text-[#E6764D]{% elif rd.status == 'Completed' %}bg-emerald-100 text-emerald-700{% else %}bg-purple-100 text-[#3B1E66]{% endif %}">
+                  {{ rd.status }} (Cycle)
+                </button>
+              </form>
+              <form method="post" action="{% url 'myadmin:round_delete' event.pk rd.pk %}" onsubmit="return confirm('Delete {{ rd.name|escapejs }}?');">
+                {% csrf_token %}
+                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <form method="post" action="{% url 'myadmin:round_update' event.pk rd.pk %}" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-[#F0F1F5]">
+            {% csrf_token %}
+            <input type="number" name="order" value="{{ rd.order }}" min="1" class="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-[#E6E8F0] bg-white" />
+            <input type="text" name="name" value="{{ rd.name }}" required class="sm:col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-[#E6E8F0] bg-white" />
+            <select name="status" class="sm:col-span-2 px-2 py-1.5 text-xs rounded-lg border border-[#E6E8F0] bg-white">
+              <option value="Upcoming" {% if rd.status == 'Upcoming' %}selected{% endif %}>Upcoming</option>
+              <option value="Live Now" {% if rd.status == 'Live Now' %}selected{% endif %}>Live Now</option>
+              <option value="Completed" {% if rd.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+            <button type="submit" class="sm:col-span-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3B1E66] text-white hover:bg-[#1E0F33]">
+              Save
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-sm text-center text-[#645A7A] py-8 border-2 border-dashed border-[#E6E8F0] rounded-xl">
+          No rounds added yet. Use the form above to add Round 1.
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

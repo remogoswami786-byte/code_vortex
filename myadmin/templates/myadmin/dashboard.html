@@ -1,0 +1,249 @@
+{% extends "myadmin/base.html" %}
+
+{% block title %}Dashboard | Code Vortex Organizer Admin{% endblock %}
+
+{% block page_header %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold text-[#1F1235]">Organizer Dashboard</h1>
+    <p class="text-sm text-[#645A7A]">Manage events, round status, and real-time participant turnout.</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'myadmin:events' %}" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#D8D3E5] bg-white text-[#3B1E66] hover:bg-purple-50 transition">
+      Manage Events
+    </a>
+    <a href="{% url 'myadmin:attendance' %}" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#D8D3E5] bg-white text-[#3B1E66] hover:bg-purple-50 transition">
+      Attendance Sheet
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Bento Hero Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <!-- Hero Turnout Summary Card -->
+  <div class="bento-card lg:col-span-5 p-6 flex flex-col justify-between">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#645A7A]">Overall Turnout</p>
+        <h2 class="text-4xl font-extrabold text-[#1F1235] mt-1">{{ attendance_pct }}%</h2>
+        <p class="text-sm text-[#645A7A] mt-1">{{ participated_count }} of {{ total_participants }} members participated</p>
+      </div>
+      <div class="relative w-24 h-24 shrink-0">
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" stroke="#ECEAF3" stroke-width="10" fill="none" />
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            stroke="#E6764D"
+            stroke-width="10"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="263.89"
+            stroke-dashoffset="{{ ring_offset }}"
+          />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="text-sm font-bold text-[#1F1235]">{{ attendance_pct }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <div class="flex justify-between text-xs font-medium text-[#645A7A] mb-1.5">
+        <span>Participation Split</span>
+        <span>{{ attendance_pct }}% / {{ absent_pct }}%</span>
+      </div>
+      <div class="w-full h-3 bg-[#ECEAF3] rounded-full overflow-hidden flex">
+        <div class="h-full bg-emerald-500 transition-all duration-500" style="width: {{ attendance_pct }}%"></div>
+        <div class="h-full bg-rose-400 transition-all duration-500" style="width: {{ absent_pct }}%"></div>
+      </div>
+      <div class="flex items-center gap-4 mt-2.5 text-xs text-[#645A7A]">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Participated</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Not Joined</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards Grid -->
+  <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div class="bento-card p-5 flex flex-col justify-between">
+      <div class="w-10 h-10 rounded-xl bg-purple-100 text-[#3B1E66] flex items-center justify-center font-bold text-lg">E</div>
+      <div class="mt-4">
+        <p class="text-xs font-medium text-[#645A7A]">Total Events</p>
+        <p class="text-3xl font-extrabold text-[#1F1235] mt-0.5">{{ total_events }}</p>
+      </div>
+    </div>
+
+    <div class="bento-card p-5 flex flex-col justify-between">
+      <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#E6764D] flex items-center justify-center font-bold text-lg">R</div>
+      <div class="mt-4">
+        <p class="text-xs font-medium text-[#645A7A]">Total Rounds</p>
+        <p class="text-3xl font-extrabold text-[#1F1235] mt-0.5">{{ total_rounds }}</p>
+      </div>
+    </div>
+
+    <div class="bento-card p-5 flex flex-col justify-between">
+      <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">M</div>
+      <div class="mt-4">
+        <p class="text-xs font-medium text-[#645A7A]">Total Members</p>
+        <p class="text-3xl font-extrabold text-[#1F1235] mt-0.5">{{ total_participants }}</p>
+      </div>
+    </div>
+
+    <div class="bento-card p-5 flex flex-col justify-between">
+      <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">&#10003;</div>
+      <div class="mt-4">
+        <p class="text-xs font-medium text-[#645A7A]">Participated</p>
+        <p class="text-3xl font-extrabold text-emerald-600 mt-0.5">{{ participated_count }}</p>
+      </div>
+    </div>
+
+    <div class="bento-card p-5 col-span-2 sm:col-span-4 flex items-center justify-between bg-gradient-to-r from-[#1E0F33] to-[#3B1E66] text-white border-0">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-purple-200 font-semibold">Not Joined Yet</p>
+        <p class="text-2xl font-bold mt-0.5">{{ absent_count }} member{{ absent_count|pluralize }} pending</p>
+      </div>
+      <a href="{% url 'myadmin:participants' %}" class="btn-coral px-4 py-2 rounded-lg text-sm font-semibold">
+        Review Members &rarr;
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Participation Statistics Chart -->
+<div class="bento-card p-6">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div>
+      <h3 class="text-lg font-bold text-[#1F1235]">Participation Statistics by Event</h3>
+      <p class="text-xs text-[#645A7A]">Joined vs. registered participants per event.</p>
+    </div>
+    <a href="{% url 'myadmin:attendance' %}" class="text-xs font-semibold text-[#3B1E66] hover:text-[#E6764D]">Open Attendance &rarr;</a>
+  </div>
+  {% if event_stats %}
+    <div class="space-y-3">
+      {% for stat in event_stats %}
+        <div>
+          <div class="flex items-center justify-between text-xs font-semibold mb-1">
+            <span class="text-[#1F1235]">{{ stat.name }} <span class="text-[#645A7A] font-normal">({{ stat.status }})</span></span>
+            <span class="text-[#3B1E66]">{{ stat.joined_p }} / {{ stat.total_p }}</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#ECEAF3] rounded-full overflow-hidden">
+            {% if stat.total_p %}
+              <div class="h-full bg-[#3B1E66] rounded-full" data-ratio-joined="{{ stat.joined_p }}" data-ratio-total="{{ stat.total_p }}"></div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-sm text-[#645A7A]">No event statistics yet. Create an event or seed demo data.</p>
+  {% endif %}
+</div>
+
+<!-- Bottom Row: Active & Upcoming Events + Quick Attendance -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <div class="bento-card lg:col-span-7 p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h3 class="text-lg font-bold text-[#1F1235]">Active &amp; Upcoming Events</h3>
+      <div class="flex items-center gap-1 bg-[#F5F6FA] p-1 rounded-lg">
+        <a href="?status=All" class="px-2.5 py-1 rounded-md text-xs font-semibold {% if status_filter == 'All' %}bg-white text-[#1F1235] shadow-sm{% else %}text-[#645A7A]{% endif %}">All</a>
+        <a href="?status=Live%20Now" class="px-2.5 py-1 rounded-md text-xs font-semibold {% if status_filter == 'Live Now' %}bg-white text-[#1F1235] shadow-sm{% else %}text-[#645A7A]{% endif %}">Live</a>
+        <a href="?status=Upcoming" class="px-2.5 py-1 rounded-md text-xs font-semibold {% if status_filter == 'Upcoming' %}bg-white text-[#1F1235] shadow-sm{% else %}text-[#645A7A]{% endif %}">Upcoming</a>
+        <a href="?status=Completed" class="px-2.5 py-1 rounded-md text-xs font-semibold {% if status_filter == 'Completed' %}bg-white text-[#1F1235] shadow-sm{% else %}text-[#645A7A]{% endif %}">Completed</a>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      {% for ev in overview_events %}
+        <div class="p-4 rounded-xl border border-[#E6E8F0] hover:border-[#3B1E66]/30 transition bg-[#FCFCFE]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-[#1F1235] text-sm">{{ ev.name }}</h4>
+              <p class="text-xs text-[#645A7A] mt-0.5">{{ ev.date }} &bull; {{ ev.rounds.count }} Rounds &bull; {{ ev.participated_count }}/{{ ev.total_participants_count }} Joined</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {% if ev.status == 'Live Now' %}bg-orange-100 text-[#E6764D]{% elif ev.status == 'Completed' %}bg-emerald-100 text-emerald-700{% else %}bg-purple-100 text-[#3B1E66]{% endif %}">
+              {{ ev.status }}
+            </span>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-[#F0F1F5] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-medium text-[#645A7A]">Rounds:</span>
+              {% for rd in ev.rounds.all %}
+                <form method="post" action="{% url 'myadmin:round_update' ev.pk rd.pk %}" class="inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="cycle" value="1" />
+                  <button
+                    type="submit"
+                    title="{{ rd.name }} ({{ rd.status }}) - Click to cycle"
+                    class="round-dot w-4 h-4 rounded-full {% if rd.status == 'Live Now' %}bg-[#E6764D] ring-2 ring-orange-200{% elif rd.status == 'Completed' %}bg-emerald-500{% else %}bg-gray-300{% endif %}"
+                  ></button>
+                </form>
+              {% empty %}
+                <span class="text-[11px] text-[#645A7A]">None</span>
+              {% endfor %}
+            </div>
+            <a href="{% url 'myadmin:event_detail' ev.pk %}" class="text-xs font-semibold text-[#3B1E66] hover:text-[#E6764D]">Manage &rarr;</a>
+          </div>
+        </div>
+      {% empty %}
+        <div class="text-center py-10 border-2 border-dashed border-[#E6E8F0] rounded-xl">
+          <p class="text-sm font-medium text-[#645A7A]">No events found.</p>
+          <button type="button" onclick="cvOpenModal('event-modal')" class="mt-2 text-xs font-semibold text-[#E6764D] hover:underline">+ Create your first event</button>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Quick Attendance -->
+  <div class="bento-card lg:col-span-5 p-6 flex flex-col">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-[#1F1235]">Quick Attendance</h3>
+      <button type="button" onclick="cvOpenModal('member-modal')" class="text-xs font-semibold text-[#E6764D] hover:underline">+ Quick Add</button>
+    </div>
+
+    <form method="get" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+      <select name="qa_event" onchange="this.form.submit()" class="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E8F0] bg-[#F9FAFC] focus:outline-none focus:border-[#3B1E66]">
+        <option value="All" {% if qa_event == 'All' %}selected{% endif %}>All Events</option>
+        {% for ev in all_events %}
+          <option value="{{ ev.pk }}" {% if qa_event == ev.pk|stringformat:"s" %}selected{% endif %}>{{ ev.name }}</option>
+        {% endfor %}
+      </select>
+      <input name="qa_search" value="{{ qa_search }}" type="text" placeholder="Search member..." class="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E8F0] bg-[#F9FAFC] focus:outline-none focus:border-[#3B1E66]" />
+    </form>
+
+    <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+      {% for member in quick_participants %}
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#E6E8F0] bg-[#FCFCFE]">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#1F1235] truncate">{{ member.name }}</p>
+            <p class="text-[11px] text-[#645A7A] truncate">{{ member.team|default:"Individual" }} &bull; {{ member.event.name }}</p>
+          </div>
+          <form method="post" action="{% url 'myadmin:participant_toggle_attendance' member.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            <button type="submit" class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 transition {% if member.status == 'Participated' %}bg-emerald-100 text-emerald-700 hover:bg-emerald-200{% else %}bg-rose-100 text-rose-700 hover:bg-rose-200{% endif %}">
+              {{ member.status }}
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-xs text-center text-[#645A7A] py-8">No members yet. Click "+ Quick Add" to add one.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll("[data-ratio-joined]").forEach(function (bar) {
+    const joined = Number(bar.dataset.ratioJoined || 0);
+    const total = Number(bar.dataset.ratioTotal || 0);
+    const pct = total > 0 ? Math.round((joined / total) * 100) : 0;
+    bar.style.width = pct + "%";
+  });
+</script>
+{% endblock %}
